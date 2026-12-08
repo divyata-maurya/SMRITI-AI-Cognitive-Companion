@@ -1,53 +1,369 @@
-## ☁️ AWS Cloud Infrastructure
 
-SMRITI is deployed on Amazon Web Services (AWS) to provide a secure, scalable, and reliable cloud environment for memory care services and caregiver analytics.
+# 🧠 SMRITI — AI-Powered Cognitive Companion
 
-### AWS Services Used
+<p align="center">
+  <strong>Remember. Engage. Connect.</strong>
+</p>
 
-#### Amazon EC2
-- Hosts the FastAPI backend application.
-- Handles API requests, authentication, memory management, and recommendation logic.
+<p align="center">
+  A personalized cognitive support platform designed to encourage memory engagement, meaningful connections, and everyday well-being through interactive activities and intelligent caregiver insights.
+</p>
 
-#### Amazon EBS
-- Provides persistent storage for application data and databases.
-- Ensures data persistence even after instance restarts.
+---
 
-#### Amazon S3
-- Stores memory-related photos, audio files, and backups.
-- Provides scalable and durable object storage.
+## 📌 About the Project
 
-#### AWS IAM
-- Manages secure access to AWS resources.
-- Implements role-based access control.
+**SMRITI** is an AI-powered cognitive companion designed to support elderly individuals and help caregivers stay connected with their daily activities, memories, and progress.
 
-#### Amazon VPC
-- Creates a private and secure network environment.
-- Protects communication between AWS resources.
+The platform provides a simple and accessible environment where elders can participate in cognitive activities, preserve meaningful memories, receive reminders, and interact through voice assistance.
 
-## Architecture
+It also provides caregivers with activity tracking, performance insights, mood updates, and personalized recommendations.
 
-User
+SMRITI focuses on making memory support more engaging, accessible, and family-oriented.
+
+## 🎯 Objectives
+
+- Encourage regular cognitive engagement through interactive activities.
+- Preserve meaningful personal and family memories.
+- Provide caregivers with useful activity insights.
+- Support personalized recommendations based on activity history.
+- Make technology accessible through simple interfaces and voice interaction.
+- Maintain private family profiles and account-based access.
+
+---
+
+## ✨ Key Features
+
+### 👴 1. Elder Mode
+- Dedicated interface designed for elderly users.
+- Simple navigation and accessible interactions.
+- Cognitive activities and memory exercises.
+- Personal memory access.
+- Mood check-ins and reminders.
+
+### 👨‍👩‍👧 2. Caregiver Mode
+- Dedicated caregiver dashboard.
+- Monitor cognitive activity performance.
+- View activity history and progress.
+- Access weekly summaries and insights.
+- Receive adaptive activity recommendations.
+
+### 🧠 3. Cognitive Activities
+- Interactive memory-based activities.
+- Memory quiz.
+- Focus and engagement activities.
+- Game performance tracking.
+- Adaptive difficulty and activity recommendations.
+
+### 💝 4. Personal Memory Vault
+- Save meaningful personal memories.
+- Organize memories by categories.
+- Add stories, people, places, and events.
+- Attach photos and audio to memories.
+- Search and manage saved memories.
+- Connect related memories.
+
+### 😊 5. Mood Tracking
+- Record daily mood check-ins.
+- View the latest mood information.
+- Use mood information as an input for personalized activity recommendations.
+
+### 🔔 6. Reminders & Daily Routine
+- Reminder management.
+- Daily routine support.
+- Reminder alerts.
+- Organized daily engagement.
+
+### 🤖 7. Adaptive Recommendation Engine
+- Analyzes recent cognitive activity results.
+- Considers scores and accuracy.
+- Generates rule-based personalized recommendations.
+- Uses saved memories as contextual activity cues.
+- Suggests gentler memory-based activities when appropriate.
+
+### 🔐 8. Authentication & Family Profiles
+- User registration and login.
+- Secure password hashing.
+- Session-based authentication.
+- Private family profiles.
+- Profile ownership verification.
+- Logout functionality.
+
+### 🎙️ 9. Voice Assistance
+- Voice interaction support through the frontend voice module.
+- Designed to make interaction more accessible.
+
+---
+
+## 🛠️ Technology Stack
+
+### Frontend
+- HTML5
+- CSS3
+- JavaScript
+
+### Backend
+- Python
+- FastAPI
+- Pydantic
+- Uvicorn
+
+### Database
+- SQLite
+
+### Additional Technologies
+- REST API
+- Cookie-based session authentication
+- Adaptive recommendation logic
+- File uploads
+- Git & GitHub
+
+### Cloud Infrastructure (AWS Architecture)
+
+The project's documented cloud architecture includes:
+
+- **Amazon EC2:** Backend application hosting.
+- **Amazon EBS:** Persistent storage.
+- **Amazon S3:** Media and backup storage.
+- **AWS IAM:** Identity and access management.
+- **Amazon VPC:** Network isolation and security.
+
+---
+
+## 🏗️ Project Architecture
+
+```text
+                 SMRITI PLATFORM
+                       |
+          +------------+------------+
+          |                         |
+       FRONTEND                  BACKEND
+          |                         |
+    HTML / CSS / JS              FastAPI
+          |                         |
+          |             +-----------+-----------+
+          |             |           |           |
+          |         Auth API   AI Engine   Insights
+          |             |           |           |
+          |             +-----------+-----------+
+          |                         |
+          |                     SQLite DB
+          |                         |
+          +-------------------------+
+                       |
+               User Interaction
+                       |
+          +------------+------------+
+          |                         |
+       Elder Mode              Caregiver Mode
+```
+
+---
+
+## 📂 Project Structure
+
+```text
+Smriti_Project/
 │
-▼
-Frontend (HTML, CSS, JavaScript)
+├── backend/
+│   ├── main.py
+│   ├── ai_engine.py
+│   ├── auth.py
+│   ├── database.py
+│   ├── insights.py
+│   ├── models.py
+│   ├── smriti.db
+│   └── uploads/
 │
-▼
-AWS EC2 Instance (FastAPI Backend)
+├── frontend/
+│   ├── index.html
+│   ├── business.html
+│   ├── elder.html
+│   ├── elder.css
+│   ├── elder.js
+│   ├── caregiver.html
+│   ├── caregiver.css
+│   ├── caregiver.js
+│   ├── memory.html
+│   ├── memory.css
+│   ├── memory.js
+│   ├── memory-vault.html
+│   ├── memory-vault.css
+│   ├── memory-vault.js
+│   ├── memory-quiz.html
+│   ├── memory-quiz.js
+│   ├── focus.html
+│   ├── focus.css
+│   ├── focus.js
+│   ├── reminders.html
+│   ├── reminders.css
+│   ├── reminders.js
+│   ├── routine.css
+│   ├── routine.js
+│   ├── progress.css
+│   ├── progress.js
+│   ├── voice.js
+│   ├── auth.js
+│   ├── app.js
+│   ├── nav.js
+│   ├── i18n.js
+│   ├── forecast.js
+│   ├── help.html
+│   ├── help.css
+│   └── help.js
 │
-├── Amazon EBS
-│   └── Database & Application Storage
-│
-└── Amazon S3
-    └── Photos, Audio & Media Storage
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
 
-Security Layer:
-AWS IAM + Amazon VPC + Security Groups
+---
 
-## Cloud Features
+## ⚙️ Installation & Setup
 
-- Secure cloud deployment on AWS
-- Scalable backend hosting with EC2
-- Persistent storage using EBS
-- Media storage through Amazon S3
-- Identity and access management through IAM
-- Isolated networking using Amazon VPC
+Follow these steps to run SMRITI locally.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd Smriti_Project
+```
+
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+### 4. Activate the Virtual Environment
+
+**Windows:**
+
+```bash
+.venv\Scripts\activate
+```
+
+**Mac/Linux:**
+
+```bash
+source .venv/bin/activate
+```
+
+### 5. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Start the Backend Server
+
+Run this command from the project root directory:
+
+```bash
+uvicorn backend.main:app --reload
+```
+
+The backend will start at:
+
+```text
+http://127.0.0.1:8000
+```
+
+### 7. Open the Frontend
+
+Open a second terminal and run:
+
+```bash
+python -m http.server 8001 --directory frontend
+```
+
+Now open the application at:
+
+```text
+http://127.0.0.1:8001
+```
+
+### 8. Access API Documentation
+
+FastAPI automatically provides interactive API documentation.
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+---
+
+## 🔗 API Modules
+
+| Module | Description |
+|---|---|
+| Authentication API | Registration, login and logout |
+| Profile API | Family profile management |
+| Cognitive Activity API | Game result submission |
+| History API | Cognitive activity history |
+| Summary API | Performance summaries |
+| Trend API | Performance trends |
+| Adaptive API | Personalized recommendations |
+| Memory API | Personal memory management |
+| Mood API | Mood tracking |
+| Health API | Backend health status |
+
+---
+
+## 🔒 Security & Privacy
+
+SMRITI incorporates several security mechanisms:
+
+- Password hashing for user authentication.
+- Session-based authentication using HTTP-only cookies.
+- Private family profile access.
+- Ownership verification before accessing profile data.
+- Input validation using Pydantic.
+- Environment-based configuration can be used for deployment.
+
+**Note:** Production deployment should additionally configure HTTPS, secure cookies, restricted CORS origins, and appropriate cloud permissions.
+
+---
+
+## 🚀 Future Enhancements
+
+- Advanced AI-powered memory assistance.
+- More personalized cognitive activities.
+- Enhanced caregiver analytics dashboard.
+- Improved voice-based interaction.
+- Multilingual accessibility.
+- Mobile application support.
+- Expanded cloud infrastructure integration.
+- More advanced memory association and recommendation capabilities.
+
+---
+
+## 💡 Project Vision
+
+SMRITI aims to bring technology and human connection together.
+
+It is designed not just as a cognitive activity platform, but as a companion that encourages people to revisit memories, stay engaged, and maintain meaningful connections with their loved ones.
+
+**Because every memory matters. ❤️**
+
+---
+
+## 👩‍💻 Developer
+
+**Project Name:** SMRITI — AI-Powered Cognitive Companion
+
+**Category:** AI / Healthcare Technology / Web Development
+
+**Repository:** GitHub
+
+---
+
+<p align="center">
+  Made with ❤️ for meaningful memories and better connections.
+</p>
