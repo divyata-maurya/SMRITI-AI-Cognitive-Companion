@@ -1,10 +1,13 @@
+import os
 import sqlite3
 from datetime import datetime
 from pathlib import Path
 
-DATABASE = Path(__file__).resolve().parent / "smriti.db"
+DEFAULT_DATA_DIR = Path(__file__).resolve().parent
+DATA_DIR = Path(os.getenv("SMRITI_DATA_DIR", str(DEFAULT_DATA_DIR)))
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-
+DATABASE = DATA_DIR / "smriti.db"
 def get_db():
     conn = sqlite3.connect(str(DATABASE))
     conn.row_factory = sqlite3.Row

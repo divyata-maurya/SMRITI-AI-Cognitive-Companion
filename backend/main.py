@@ -2,6 +2,7 @@
 # SMRITI BACKEND - FastAPI + SQLite + Personal Memory Layer
 # Phase 2: account authentication and private family profiles
 # =========================================================
+import os
 from pathlib import Path
 from uuid import uuid4
 from mimetypes import guess_type
@@ -24,7 +25,9 @@ from backend.auth import (create_account, authenticate, create_session, revoke_s
 
 BASE_DIR = Path(__file__).resolve().parent
 FRONTEND_DIR = BASE_DIR.parent / "frontend"
-UPLOAD_DIR = BASE_DIR / "uploads"
+
+DATA_DIR = Path(os.getenv("SMRITI_DATA_DIR", str(BASE_DIR)))
+UPLOAD_DIR = DATA_DIR / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 app = FastAPI(title="SMRITI", description="Personalized memory-support platform with private family profiles and rule-based adaptive recommendations.", version="1.6.0")
@@ -54,8 +57,15 @@ def ensure_profile_access(user: dict, profile_id: str):
 
 
 def _set_session_cookie(response: Response, token: str):
-    response.set_cookie("smriti_session", token, httponly=True, secure=False,
-                        samesite="lax", max_age=7 * 24 * 60 * 60, path="/")
+    response.set_cookie(
+    "smriti_session",
+    token,
+    httponly=True,
+    secure=os.getenv("SMRITI_COOKIE_SECURE", "false").lower() == "true",
+    samesite="lax",
+    max_age=7 * 24 * 60 * 60,
+    path="/"
+)
 
 
 @app.post("/api/auth/register")
